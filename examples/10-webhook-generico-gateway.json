@@ -1,0 +1,19 @@
+{
+  "_exemplo_ficticio": true,
+  "event": "payment.approved",
+  "data": {
+    "id": "PED-EXEMPLO-004",
+    "amount_cents": 11900,
+    "method": "pix",
+    "paid_at": "2026-12-19T16:00:00Z",
+    "customer": {
+      "email": "cliente@exemplo.com"
+    },
+    "metadata": {
+      "utm_source": "FB",
+      "utm_campaign": "Campanha Exemplo|120000000000001",
+      "utm_medium": "Conjunto Exemplo|120000000000002",
+      "utm_content": "Anuncio Exemplo|120000000000003"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "_exemplo_ficticio": true,
+  "orders": {
+    "total": 120,
+    "approved": 80,
+    "pending": 25,
+    "refunded": 3,
+    "chargedback": 1
+  },
+  "revenue": {
+    "gross": 952000,
+    "net": 856800,
+    "pending": 267750,
+    "refunded": 32130,
+    "chargeback": 10710
+  },
+  "ads": {
+    "spend": 400000,
+    "clicks": 5200,
+    "pageViews": 4100,
+    "initiateCheckouts": 900,
+    "leads": 0
+  },
+  "costs": {
+    "fees": 95200,
+    "taxes": 0,
+    "adsTax": 0,
+    "productsCost": 160000,
+    "customSpent": 0
+  },
+  "result": {
+    "profit": 296800,
+    "roas": 2.38,
+    "roi": 0.53,
+    "profitMargin": 0.35,
+    "avgTicket": 11900,
+    "cpa": 5000,
+    "arpu": 10710
+  },
+  "viewType": "Normal",
+  "currency": "BRL"
+}

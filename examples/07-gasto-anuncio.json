@@ -1,0 +1,13 @@
+{
+  "_exemplo_ficticio": true,
+  "network": "meta",
+  "adAccountId": "act_000000000",
+  "date": "2026-12-19",
+  "campaignExternalId": "120000000000001",
+  "adsetExternalId": "120000000000002",
+  "adExternalId": "120000000000003",
+  "spendCents": 25000,
+  "impressions": 12000,
+  "clicks": 340,
+  "currency": "BRL"
+}

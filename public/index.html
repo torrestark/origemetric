@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Origemetric — Rastreamento, Atribuição e Lucro Open Source</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> <span>Origemetric</span></div>
+      <span class="brand-tag" data-i18n="brandTag">Open Source MIT</span>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="lang-pt">PT</button>
+        <button type="button" class="lang-btn" id="lang-en">EN</button>
+      </div>
+      <div id="session-area" class="inline-row"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AUTENTICAÇÃO E RECUPERAÇÃO DE SENHA -->
+    <section id="auth-view" class="auth-shell card">
+      <h1 data-i18n="authTitle">Rastreamento, atribuição e lucro real do tráfego pago</h1>
+      <p class="muted" data-i18n="authSubtitle">Alternativa gratuita, auditável e auto-hospedável: UTMs, webhooks multi-gateway, Meta Ads, CAPI com fila resiliente e controles de privacidade.</p>
+
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="tab active" type="button" data-i18n="tabLogin">Entrar</button>
+        <button id="tab-register" class="tab" type="button" data-i18n="tabRegister">Criar conta</button>
+        <button id="tab-forgot" class="tab" type="button" data-i18n="tabForgot">Recuperar senha</button>
+      </div>
+
+      <form id="auth-form">
+        <label id="name-field" class="hidden">
+          <span data-i18n="lblName">Seu nome</span>
+          <input name="name" autocomplete="name">
+        </label>
+        <label id="account-field" class="hidden">
+          <span data-i18n="lblAccountName">Nome da operação / empresa</span>
+          <input name="account_name" autocomplete="organization">
+        </label>
+        <label id="email-field">
+          <span data-i18n="lblEmail">E-mail</span>
+          <input name="email" type="email" autocomplete="email">
+        </label>
+        <label id="password-field">
+          <span data-i18n="lblPassword">Senha (mín. 8 caracteres)</span>
+          <input name="password" type="password" minlength="8" autocomplete="current-password">
+        </label>
+        <div id="reset-token-group" class="hidden">
+          <label>
+            <span data-i18n="lblResetToken">Token de recuperação</span>
+            <input name="reset_token" autocomplete="off" placeholder="rst_...">
+          </label>
+          <label>
+            <span data-i18n="lblNewPassword">Nova senha (mín. 8 caracteres)</span>
+            <input name="new_password" type="password" minlength="8" autocomplete="new-password">
+          </label>
+        </div>
+        <button class="primary full-btn" type="submit" id="auth-submit" data-i18n="btnLogin">Entrar</button>
+        <div id="toggle-reset-box" class="hidden" style="margin-top:10px;text-align:center;">
+          <button type="button" class="sm" id="btn-have-token" data-i18n="haveResetToken">Já possui um token de redefinição?</button>
+        </div>
+        <p id="auth-error" class="error small" role="alert"></p>
+        <p id="auth-info" class="pos small" role="status"></p>
+      </form>
+    </section>
+
+    <!-- APLICAÇÃO AUTENTICADA -->
+    <section id="app-view" class="hidden">
+      <!-- BARRA GLOBAL DE PROJETO E FILTROS -->
+      <div class="card">
+        <div class="filter-bar">
+          <label>
+            <span data-i18n="lblProject">Projeto</span>
+            <select id="dashboard-select"></select>
+          </label>
+          <label>
+            <span data-i18n="lblFrom">De</span>
+            <input type="date" id="from-date">
+          </label>
+          <label>
+            <span data-i18n="lblTo">Até</span>
+            <input type="date" id="to-date">
+          </label>
+          <label>
+            <span data-i18n="lblPlatform">Plataforma</span>
+            <select id="filter-platform">
+              <option value="all" data-i18n="optAllPlatforms">Todas</option>
+              <option value="meta">Meta Ads (Facebook/IG)</option>
+              <option value="facebook">Facebook (UTM)</option>
+              <option value="google">Google Ads</option>
+              <option value="tiktok">TikTok Ads</option>
+              <option value="hotmart">Hotmart</option>
+              <option value="kiwify">Kiwify</option>
+              <option value="stripe">Stripe</option>
+              <option value="shopify">Shopify</option>
+              <option value="kirvano">Kirvano</option>
+              <option value="generic" data-i18n="optGenericPlatform">Universal / Genérico</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="lblCampaignFilter">Campanha</span>
+            <input type="text" id="filter-campaign" data-i18n-placeholder="phNameOrId" placeholder="Nome ou ID">
+          </label>
+          <label>
+            <span data-i18n="lblAdFilter">Anúncio</span>
+            <input type="text" id="filter-ad" data-i18n-placeholder="phNameOrId" placeholder="Nome ou ID">
+          </label>
+          <label>
+            <span data-i18n="lblAutoRefresh">Auto-atualizar</span>
+            <select id="auto-refresh-select">
+              <option value="0" data-i18n="optOff">Manual</option>
+              <option value="30">30s</option>
+              <option value="60">60s</option>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button id="refresh" class="primary" type="button" data-i18n="btnRefresh">Atualizar</button>
+            <button id="new-dashboard" type="button" data-i18n="btnNewProject">+ Projeto</button>
+          </div>
+        </div>
+
+        <div class="preset-pills">
+          <div class="pill-group" id="period-presets">
+            <button type="button" class="pill" data-preset="today" data-i18n="presetToday">Hoje</button>
+            <button type="button" class="pill" data-preset="yesterday" data-i18n="presetYesterday">Ontem</button>
+            <button type="button" class="pill" data-preset="7d" data-i18n="preset7d">7 dias</button>
+            <button type="button" class="pill active" data-preset="30d" data-i18n="preset30d">30 dias</button>
+            <button type="button" class="pill" data-preset="90d" data-i18n="preset90d">90 dias</button>
+          </div>
+          <div class="pill-group">
+            <button type="button" class="pill active" id="view-net-btn" data-i18n="viewNet">Visão Líquida</button>
+            <button type="button" class="pill" id="view-gross-btn" data-i18n="viewGross">Visão Bruta</button>
+            <span id="last-updated-label" class="muted small"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVEGAÇÃO PRINCIPAL -->
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-view="overview" data-i18n="navOverview">Visão Geral</button>
+        <button type="button" class="nav-tab" data-view="campaigns" data-i18n="navCampaigns">Campanhas &amp; Anúncios</button>
+        <button type="button" class="nav-tab" data-view="orders" data-i18n="navOrders">Vendas</button>
+        <button type="button" class="nav-tab" data-view="utm" data-i18n="navUtm">Gerador de UTMs</button>
+        <button type="button" class="nav-tab" data-view="integrations" data-i18n="navIntegrations">Integrações &amp; Webhooks</button>
+        <button type="button" class="nav-tab" data-view="diagnostics" data-i18n="navDiagnostics">Diagnóstico &amp; CAPI</button>
+        <button type="button" class="nav-tab" data-view="settings" data-i18n="navSettings">Configurações &amp; LGPD</button>
+      </nav>
+
+      <!-- ABA 1: VISÃO GERAL -->
+      <div id="view-overview" class="view-pane">
+        <section id="onboarding-wizard" class="card">
+          <div class="card-header">
+            <h2 data-i18n="wizardTitle">Guia rápido de ativação (4 passos para iniciantes)</h2>
+            <button type="button" class="sm" id="hide-wizard-btn" data-i18n="wizardHide">Ocultar guia</button>
+          </div>
+          <div class="wizard-grid" id="wizard-steps"></div>
+        </section>
+
+        <div id="kpis" class="kpi-grid"></div>
+
+        <div class="two-col">
+          <section class="card">
+            <h2 data-i18n="chartDailyTitle">Evolução diária — Faturamento × Investimento × Lucro</h2>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:#3b82f6"></i><span data-i18n="colRevenue">Faturamento</span></span>
+              <span><i class="legend-dot" style="background:#f59e0b"></i><span data-i18n="colSpend">Investimento</span></span>
+              <span><i class="legend-dot" style="background:#10b981"></i><span data-i18n="colProfit">Lucro</span></span>
+            </div>
+            <div id="daily-chart" class="chart-box"></div>
+          </section>
+
+          <section class="card">
+            <h2 data-i18n="funnelTitle">Funil de conversão no período</h2>
+            <div id="funnel-box" class="funnel-list"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="campaignsTitle">Desempenho por Campanha, Conjunto e Anúncio</h2>
+            <div class="inline-row">
+              <button type="button" class="sm" id="overview-export-campaigns" data-i18n="btnExportCsv">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="breakdown-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colCampaign">Campanha</th>
+                  <th data-i18n="colAdset">Conjunto</th>
+                  <th data-i18n="colAd">Anúncio</th>
+                  <th data-i18n="colSpend">Investimento</th>
+                  <th data-i18n="colClicksCtr">Cliques / CTR</th>
+                  <th data-i18n="colCpc">CPC</th>
+                  <th data-i18n="colSales">Vendas</th>
+                  <th data-i18n="colRevenue">Faturamento</th>
+                  <th data-i18n="colRoas">ROAS</th>
+                  <th data-i18n="colCpa">CPA</th>
+                  <th data-i18n="colRoi">ROI</th>
+                  <th data-i18n="colProfit">Lucro</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="breakdown-empty" class="muted small hidden" style="margin-top:12px;" data-i18n="emptyBreakdown">Nenhum dado para os filtros selecionados.</p>
+        </section>
+      </div>
+
+      <!-- ABA 2: CAMPANHAS, CONJUNTOS E ANÚNCIOS -->
+      <div id="view-campaigns" class="view-pane hidden">
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="campaignsTitle">Desempenho por Campanha, Conjunto e Anúncio</h2>
+            <div class="inline-row">
+              <button type="button" class="sm" id="btn-toggle-spend-form" data-i18n="btnManualSpend">+ Lançar investimento manual</button>
+              <button type="button" class="sm primary" id="btn-export-campaigns" data-i18n="btnExportCsv">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:14px;">
+            <label>
+              <span data-i18n="lblModel">Modelo de atribuição</span>
+              <select id="campaign-model-select">
+                <option value="last_touch" data-i18n="modelLast">Último clique (padrão)</option>
+                <option value="first_touch" data-i18n="modelFirst">Primeiro clique</option>
+                <option value="linear" data-i18n="modelLinear">Linear (multi-toque)</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="lblLevel">Agrupamento</span>
+              <select id="campaign-level-select">
+                <option value="ad" data-i18n="levelAd">Anúncio (completo)</option>
+                <option value="adset" data-i18n="levelAdset">Conjunto</option>
+                <option value="campaign" data-i18n="levelCampaign">Campanha</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="lblSort">Ordenar por</span>
+              <select id="campaign-sort-select">
+                <option value="profit" data-i18n="sortProfit">Maior lucro</option>
+                <option value="roas" data-i18n="sortRoas">Maior ROAS</option>
+                <option value="spend" data-i18n="sortSpend">Maior investimento</option>
+                <option value="sales" data-i18n="sortSales">Mais vendas</option>
+              </select>
+            </label>
+          </div>
+
+          <form id="manual-spend-form" class="card hidden" style="background:var(--bg-elev);">
+            <h3>Registrar investimento manual / fonte externa</h3>
+            <div class="filter-bar">
+              <label>Data <input type="date" name="date" required></label>
+              <label>Plataforma
+                <select name="platform">
+                  <option value="meta">meta</option>
+                  <option value="google">google</option>
+                  <option value="tiktok">tiktok</option>
+                  <option value="kwai">kwai</option>
+                  <option value="taboola">taboola</option>
+                </select>
+              </label>
+              <label>Campanha (Nome) <input name="campaign_name" placeholder="Campanha Escala"></label>
+              <label>Campanha (ID) <input name="campaign_external_id" placeholder="120210..."></label>
+              <label>Conjunto (Nome) <input name="adset_name" placeholder="Conjunto Aberto"></label>
+              <label>Anúncio (Nome) <input name="ad_name" placeholder="Criativo 01"></label>
+              <label>Gasto (centavos) <input type="number" name="spend_cents" min="0" required placeholder="15000"></label>
+              <label>Impressões <input type="number" name="impressions" min="0" value="1000"></label>
+              <label>Cliques <input type="number" name="clicks" min="0" value="45"></label>
+            </div>
+            <div class="inline-row" style="margin-top:12px;">
+              <button type="submit" class="primary sm">Salvar investimento</button>
+              <span id="manual-spend-msg" class="small muted"></span>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table id="campaigns-full-table">
+              <thead>
+                <tr>
+                  <th data-i18n="lblPlatform">Plataforma</th>
+                  <th data-i18n="colCampaign">Campanha</th>
+                  <th data-i18n="colAdset">Conjunto</th>
+                  <th data-i18n="colAd">Anúncio</th>
+                  <th data-i18n="colSpend">Investimento</th>
+                  <th data-i18n="colClicksCtr">Cliques / CTR</th>
+                  <th data-i18n="colCpc">CPC</th>
+                  <th data-i18n="colSales">Vendas</th>
+                  <th data-i18n="colRevenue">Faturamento</th>
+                  <th data-i18n="colRoas">ROAS</th>
+                  <th data-i18n="colCpa">CPA</th>
+                  <th data-i18n="colRoi">ROI</th>
+                  <th data-i18n="colProfit">Lucro</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ABA 3: VENDAS / PEDIDOS -->
+      <div id="view-orders" class="view-pane hidden">
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="ordersTitle">Controle de Vendas e Inspetor de Atribuição</h2>
+            <div class="inline-row">
+              <input type="text" id="orders-search" data-i18n-placeholder="phOrdersSearch" placeholder="Buscar pedido, campanha..." style="width:220px;margin:0;">
+              <button type="button" class="sm primary" id="btn-export-orders" data-i18n="btnExportCsv">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="pill-group" id="orders-status-pills" style="margin-bottom:14px;">
+            <button type="button" class="pill active" data-status="all" data-i18n="statusAll">Todas</button>
+            <button type="button" class="pill" data-status="approved" data-i18n="statusApproved">Aprovadas</button>
+            <button type="button" class="pill" data-status="pending" data-i18n="statusPending">Pendentes</button>
+            <button type="button" class="pill" data-status="cancelled_or_refused" data-i18n="statusCancelled">Canceladas / Recusadas</button>
+            <button type="button" class="pill" data-status="refunded_or_chargeback" data-i18n="statusRefunded">Reembolsadas / Chargeback</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="orders-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colOrder">Pedido</th>
+                  <th data-i18n="colPlatform">Plataforma</th>
+                  <th data-i18n="colStatus">Status</th>
+                  <th data-i18n="colGross">Valor bruto</th>
+                  <th data-i18n="colNet">Valor líquido</th>
+                  <th data-i18n="colCampaign">Campanha</th>
+                  <th data-i18n="colAttribution">Origem / Atribuição</th>
+                  <th data-i18n="colCapi">CAPI</th>
+                  <th data-i18n="colDate">Data</th>
+                  <th data-i18n="colActions">Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="orders-empty" class="muted small hidden" style="margin-top:12px;" data-i18n="emptyOrders">Nenhuma venda encontrada.</p>
+        </section>
+      </div>
+
+      <!-- ABA 4: GERADOR DE UTMS -->
+      <div id="view-utm" class="view-pane hidden">
+        <div class="grid-2">
+          <section class="card">
+            <h2 data-i18n="utmTitle">Gerador de UTMs e Script Inteligente</h2>
+            <p class="muted small" data-i18n="utmSubtitle">Gere parâmetros prontos sem erros de digitação para Meta Ads, Google, TikTok ou links manuais.</p>
+
+            <label>
+              <span data-i18n="lblTrafficNetwork">Fonte de tráfego</span>
+              <select id="utm-network-select">
+                <option value="meta">Meta Ads (Facebook / Instagram) — Dinâmico</option>
+                <option value="google">Google Ads (Search / YouTube) — Dinâmico</option>
+                <option value="tiktok">TikTok Ads — Dinâmico</option>
+                <option value="kwai">Kwai Ads — Dinâmico</option>
+                <option value="taboola">Taboola Native — Dinâmico</option>
+                <option value="custom">Personalizado / Orgânico / Influenciador / WhatsApp</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="lblCheckoutPreset">Compatibilidade de checkout</span>
+              <select id="utm-checkout-preset">
+                <option value="universal">Universal (propaga UTMs + sck + subid)</option>
+                <option value="hotmart">Hotmart (preserva xcod / sck)</option>
+                <option value="kiwify">Kiwify (TrackingParameters completos)</option>
+                <option value="shopify">Shopify / Yampi / Cartpanda</option>
+                <option value="kirvano">Kirvano / Cakto / PerfectPay</option>
+                <option value="lgpd">Modo estrito LGPD (aguarda consentimento)</option>
+              </select>
+            </label>
+
+            <label>
+              <span data-i18n="lblLandingUrl">URL da página de destino (Landing Page)</span>
+              <input type="url" id="utm-base-url" value="https://sua-oferta.exemplo.com/pagina" placeholder="https://...">
+            </label>
+
+            <div class="grid-2">
+              <label>utm_source <input id="utm-f-source" value="facebook"></label>
+              <label>utm_campaign (nome|id) <input id="utm-f-campaign" value="{{campaign.name}}|{{campaign.id}}"></label>
+              <label>utm_medium (conjunto|id) <input id="utm-f-medium" value="{{adset.name}}|{{adset.id}}"></label>
+              <label>utm_content (anúncio|id) <input id="utm-f-content" value="{{ad.name}}|{{ad.id}}"></label>
+              <label>utm_term (posicionamento) <input id="utm-f-term" value="{{placement}}"></label>
+              <label>Domínios de checkout externos <input id="utm-checkout-domains" placeholder="https://pay.kiwify.com.br,https://pay.hotmart.com"></label>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>1. Parâmetros para colar no Gerenciador de Anúncios</h3>
+            <pre id="utm-template" class="snippet"></pre>
+            <button type="button" class="sm primary" id="btn-copy-utm-query" data-i18n="btnCopyQuery">Copiar apenas parâmetros UTM</button>
+
+            <h3>2. URL completa gerada</h3>
+            <pre id="utm-built-url" class="snippet"></pre>
+            <button type="button" class="sm" id="btn-copy-utm-url" data-i18n="btnCopyUrl">Copiar URL completa</button>
+
+            <h3>3. Script HTML pronto para instalar nas páginas</h3>
+            <pre id="utm-script-preview" class="snippet"></pre>
+            <button type="button" class="sm" id="btn-copy-utm-script" data-i18n="btnCopyScript">Copiar Script HTML</button>
+            <p id="utm-copy-feedback" class="pos small" role="status"></p>
+          </section>
+        </div>
+      </div>
+
+      <!-- ABA 5: INTEGRAÇÕES & WEBHOOKS -->
+      <div id="view-integrations" class="view-pane hidden">
+        <div class="grid-2">
+          <!-- COLUNA 1: SCRIPT + CAPI + META ADS -->
+          <div>
+            <section class="card">
+              <h2 data-i18n="intScriptCapiTitle">1. Script do Site, Origens CORS &amp; Meta CAPI</h2>
+              <p class="small muted">Snippet padrão do coletor para este projeto:</p>
+              <pre id="script-snippet" class="snippet"></pre>
+
+              <form id="integrations-form">
+                <label>
+                  <span data-i18n="lblOrigins">Domínios autorizados a enviar eventos (um por linha, sem barra final)</span>
+                  <textarea name="origins" placeholder="https://sua-loja.exemplo.com"></textarea>
+                </label>
+                <div class="grid-2">
+                  <label>
+                    <span data-i18n="lblPixelId">ID do Pixel Meta</span>
+                    <input name="pixel_id" inputmode="numeric" placeholder="123456789012345">
+                  </label>
+                  <label>
+                    <span data-i18n="lblTestCode">Código Test Events (opcional)</span>
+                    <input name="test_event_code" placeholder="TEST12345">
+                  </label>
+                </div>
+                <label>
+                  <span data-i18n="lblCapiToken">Access Token da API de Conversões (cifrado AES-GCM)</span>
+                  <input name="capi_token" type="password" autocomplete="off" placeholder="EAAB...">
+                </label>
+                <label class="inline-row" style="margin:12px 0;">
+                  <input name="capi_enabled" type="checkbox">
+                  <span data-i18n="lblCapiEnabled">Ativar envio automático de Purchase via Meta CAPI (exige consentimento explícito)</span>
+                </label>
+                <button type="submit" class="primary" data-i18n="btnSaveIntegrations">Salvar configurações de CAPI e origens</button>
+              </form>
+              <p id="integration-message" class="small pos" role="status"></p>
+            </section>
+
+            <section class="card">
+              <h2 data-i18n="intMetaAdsTitle">2. Integração Oficial Meta Ads (OAuth 2.0 &amp; Sincronização)</h2>
+              <div id="meta-oauth-banner" class="alert"></div>
+              <div class="inline-row" style="margin-bottom:12px;">
+                <button type="button" class="primary" id="btn-meta-oauth" data-i18n="btnMetaOAuth">Conectar com Meta Ads (OAuth Oficial)</button>
+                <button type="button" class="sm danger hidden" id="btn-meta-disconnect">Desconectar OAuth</button>
+              </div>
+
+              <form id="meta-discover-form" style="border-top:1px solid var(--border);padding-top:12px;">
+                <label>
+                  <span data-i18n="lblMetaDiscoverToken">Ou descobrir contas com Token de Usuário do Sistema (Business Manager)</span>
+                  <input name="access_token" type="password" autocomplete="off" required placeholder="Token com permissão ads_read">
+                </label>
+                <button type="submit" class="sm" data-i18n="btnDiscoverAccounts">Buscar contas de anúncio</button>
+              </form>
+
+              <div id="meta-discovered-box" class="hidden" style="margin-top:12px;">
+                <h3>Selecionar contas descobertas</h3>
+                <div id="meta-discovered-list"></div>
+                <button type="button" class="primary sm" id="btn-link-discovered" style="margin-top:8px;" data-i18n="btnLinkSelected">Vincular contas selecionadas</button>
+              </div>
+
+              <h3 data-i18n="lblManualMetaTitle">Conexão direta de conta individual</h3>
+              <form id="meta-account-form">
+                <div class="grid-2">
+                  <label>ID da conta Meta <input name="external_id" required pattern="(act_)?[0-9]+" placeholder="act_123456789"></label>
+                  <label>Nome amigável <input name="name" placeholder="BM Principal - Conta 01"></label>
+                </div>
+                <label>Token de leitura (ads_read) <input name="access_token" type="password" required autocomplete="off"></label>
+                <button type="submit" class="sm">Conectar conta Meta</button>
+              </form>
+
+              <h3>Contas de anúncios vinculadas</h3>
+              <div id="meta-accounts"></div>
+            </section>
+          </div>
+
+          <!-- COLUNA 2: WEBHOOKS MULTI-GATEWAY & TOKENS DE API -->
+          <div>
+            <section class="card">
+              <h2 data-i18n="intWebhooksTitle">3. Webhooks Multi-Gateway &amp; Credenciais de API</h2>
+              <label>
+                <span data-i18n="lblSelectGateway">Gateway / Plataforma de Checkout</span>
+                <select id="webhook-gateway-select">
+                  <option value="generic">Webhook Universal (/api/ingest/orders ou /api/webhooks/generic)</option>
+                  <option value="hotmart">Hotmart (Webhook v2 + X-Hotmart-Hottok)</option>
+                  <option value="kiwify">Kiwify (Assinatura HMAC + TrackingParameters)</option>
+                  <option value="stripe">Stripe (Stripe-Signature v1 + metadata)</option>
+                  <option value="shopify">Shopify (X-Shopify-Hmac-Sha256 Base64)</option>
+                  <option value="kirvano">Kirvano / Cakto / PerfectPay</option>
+                  <option value="yampi">Yampi / Cartpanda</option>
+                </select>
+              </label>
+              <p id="webhook-gateway-desc" class="muted small"></p>
+
+              <label><span data-i18n="lblWebhookUrl">URL exclusiva do Webhook</span></label>
+              <pre id="webhook-url-preview" class="snippet"></pre>
+
+              <form id="webhook-secret-form">
+                <label>
+                  <span data-i18n="lblWebhookSecret">Segredo de assinatura / Hottok / HMAC (cifrado AES-GCM)</span>
+                  <input name="secret" type="password" autocomplete="off" placeholder="Segredo configurado no painel do gateway">
+                </label>
+                <div class="inline-row">
+                  <button type="submit" class="sm primary" data-i18n="btnSaveWebhook">Salvar segredo do gateway</button>
+                  <button type="button" class="sm" id="btn-test-webhook" data-i18n="btnTestWebhook">Testar recepção (isTest=true)</button>
+                </div>
+              </form>
+              <p id="webhook-msg" class="small pos" role="status"></p>
+
+              <h3>Endpoints configurados</h3>
+              <div id="webhook-endpoints-list"></div>
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+              <h3>Tokens de API (<code>x-api-token</code>)</h3>
+              <div class="inline-row">
+                <input type="text" id="new-token-name" placeholder="Ex.: Checkout Kiwify Principal" style="max-width:240px;margin:0;">
+                <button id="create-token" type="button" class="sm primary" data-i18n="btnCreateApiToken">Gerar novo token de API</button>
+              </div>
+              <pre id="new-token" class="snippet hidden"></pre>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table id="tokens-table">
+                  <thead><tr><th>Nome</th><th>Último uso</th><th>Status</th><th>Ação</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 6: DIAGNÓSTICO & FILA CAPI -->
+      <div id="view-diagnostics" class="view-pane hidden">
+        <section class="card">
+          <div class="card-header">
+            <h2 data-i18n="diagTitle">Diagnóstico de Rastreamento, Filas CAPI e Limites Cloudflare</h2>
+            <button type="button" class="sm danger" id="btn-retry-all-dead" data-i18n="btnRetryAllDead">Reprocessar todas as falhas (DLQ)</button>
+          </div>
+          <div id="diag-cards" class="grid-3"></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h3>Fila de entregas CAPI e Jobs de Sync Meta</h3>
+            <p class="muted small">Jobs duráveis com backoff exponencial, lease de concorrência e dead-letter reprocessável.</p>
+            <div id="deliveries"></div>
+          </section>
+
+          <section class="card">
+            <h3>Logs recentes de Webhooks (sem PII)</h3>
+            <div class="table-wrap">
+              <table id="webhook-logs-table">
+                <thead><tr><th>Horário</th><th>Gateway</th><th>HTTP</th><th>Ação</th><th>Pedido</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <h3 data-i18n="eventsTitle">Eventos recentes capturados (Pixel / Coletor)</h3>
+            <div class="table-wrap">
+              <table id="events-table">
+                <thead><tr><th>Evento</th><th>Event ID</th><th>Campanha</th><th>Valor</th><th>Horário</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>Consumo diário estimado vs. Plano Cloudflare Free</h3>
+            <div id="usage-bars" class="funnel-list" style="margin-bottom:10px;"></div>
+            <pre id="usage" class="snippet"></pre>
+          </section>
+        </div>
+      </div>
+
+      <!-- ABA 7: CONFIGURAÇÕES, EQUIPE & LGPD -->
+      <div id="view-settings" class="view-pane hidden">
+        <div class="grid-2">
+          <section class="card">
+            <h2 data-i18n="settingsProjectTitle">Configurações financeiras e retenção do projeto</h2>
+            <form id="project-settings-form">
+              <label><span data-i18n="lblProjectName">Nome do projeto</span> <input name="name" required></label>
+              <div class="grid-2">
+                <label>
+                  <span data-i18n="lblCurrency">Moeda padrão</span>
+                  <select name="currency">
+                    <option value="BRL">BRL (R$)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                  </select>
+                </label>
+                <label><span data-i18n="lblTimezone">Fuso horário</span> <input name="timezone" value="America/Sao_Paulo"></label>
+                <label><span data-i18n="lblWindowDays">Janela de atribuição (dias)</span> <input type="number" name="attribution_window_days" min="1" max="180"></label>
+                <label><span data-i18n="lblTaxPercent">Imposto sobre receita líquida (%)</span> <input type="number" step="0.01" min="0" max="100" name="tax_percent"></label>
+                <label><span data-i18n="lblCustomCost">Custos fixos no período (centavos)</span> <input type="number" min="0" name="custom_cost_cents"></label>
+                <label><span data-i18n="lblRetentionDays">Retenção LGPD (dias)</span> <input type="number" min="7" max="3650" name="retention_days"></label>
+              </div>
+              <button type="submit" class="primary" style="margin-top:8px;" data-i18n="btnSaveSettings">Salvar projeto</button>
+              <p id="settings-msg" class="small pos" role="status"></p>
+            </form>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
+            <h2 data-i18n="teamTitle">Equipe e permissões de acesso</h2>
+            <form id="member-form" class="inline-row">
+              <input type="email" name="email" required placeholder="colaborador@exemplo.com" style="flex:2;margin:0;">
+              <select name="role" style="flex:1;margin:0;">
+                <option value="viewer">viewer (leitura)</option>
+                <option value="member">member (operador)</option>
+                <option value="admin">admin (gestor)</option>
+              </select>
+              <button type="submit" class="sm primary" data-i18n="btnAddMember">Adicionar</button>
+            </form>
+            <p id="member-msg" class="small pos" role="status"></p>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table id="members-table">
+                <thead><tr><th>Colaborador</th><th>Papel</th><th>Ação</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div>
+            <section class="card">
+              <h2 data-i18n="securityTitle">Segurança da conta e sessões</h2>
+              <form id="change-pwd-form">
+                <div class="grid-2">
+                  <label><span data-i18n="lblCurrentPwd">Senha atual</span> <input type="password" name="current_password" required></label>
+                  <label><span data-i18n="lblNewPassword">Nova senha</span> <input type="password" name="new_password" minlength="8" required></label>
+                </div>
+                <div class="inline-row">
+                  <button type="submit" class="sm primary" data-i18n="btnChangePwd">Alterar senha</button>
+                  <button type="button" class="sm" id="btn-revoke-sessions" data-i18n="btnRevokeSessions">Encerrar outras sessões ativas</button>
+                </div>
+                <p id="security-msg" class="small pos" role="status"></p>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 data-i18n="lgpdTitle">Privacidade, Consentimento e Direitos do Titular (LGPD)</h2>
+              <p class="muted small" data-i18n="lgpdDesc">Consulte, exporte ou anonimize dados pessoais vinculados a um comprador ou visitante.</p>
+              <form id="lgpd-form">
+                <div class="grid-2">
+                  <label><span data-i18n="lblSubjectEmail">E-mail do titular</span> <input type="email" name="email" placeholder="titular@exemplo.com"></label>
+                  <label><span data-i18n="lblSubjectPhone">Telefone do titular</span> <input name="phone" placeholder="11999990000"></label>
+                </div>
+                <label><span data-i18n="lblSubjectVisitor">Visitor ID</span> <input name="visitor_id" placeholder="UUID do visitante"></label>
+                <div class="inline-row">
+                  <button type="button" class="sm primary" id="btn-lgpd-export" data-i18n="btnSubjectExport">Exportar dados do titular (JSON)</button>
+                  <button type="button" class="sm danger" id="btn-lgpd-erase" data-i18n="btnSubjectErase">Anonimizar / Excluir dados do titular</button>
+                </div>
+              </form>
+              <pre id="lgpd-output" class="snippet hidden"></pre>
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+              <div class="inline-row">
+                <button type="button" class="sm" id="btn-export-workspace" data-i18n="btnExportWorkspace">Exportar backup completo do projeto (JSON)</button>
+                <button type="button" class="sm danger" id="btn-delete-account" data-i18n="btnDeleteAccount">Excluir minha conta</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: NOVO PROJETO / DASHBOARD -->
+  <div id="new-project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:440px;">
+      <div class="card-header">
+        <h2>Novo Projeto / Operação</h2>
+        <button type="button" class="sm" id="close-project-modal">✕</button>
+      </div>
+      <form id="new-project-form">
+        <label>Nome do projeto <input name="name" required placeholder="Ex.: Loja Principal BR"></label>
+        <label>Moeda
+          <select name="currency">
+            <option value="BRL">BRL (R$)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+        </label>
+        <label>Fuso horário <input name="timezone" value="America/Sao_Paulo"></label>
+        <button type="submit" class="primary full-btn">Criar projeto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INSPETOR DE ATRIBUIÇÃO DE PEDIDO -->
+  <div id="order-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="card-header">
+        <h2 id="order-modal-title">Inspetor de Atribuição</h2>
+        <button type="button" class="sm" id="close-order-modal">✕</button>
+      </div>
+      <div id="order-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

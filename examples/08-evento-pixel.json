@@ -1,0 +1,22 @@
+{
+  "_exemplo_ficticio": true,
+  "dashboardPublicId": "PUBLIC_ID_EXEMPLO",
+  "eventName": "InitiateCheckout",
+  "eventId": "ic-exemplo-001",
+  "anonymousId": "visitor-exemplo-001",
+  "pageUrl": "https://loja.exemplo.com/produto",
+  "trackingParameters": {
+    "src": null,
+    "sck": null,
+    "xcod": null,
+    "utm_source": "FB",
+    "utm_campaign": "Campanha Exemplo|120000000000001",
+    "utm_medium": "Conjunto Exemplo|120000000000002",
+    "utm_content": "Anuncio Exemplo|120000000000003",
+    "utm_term": "Instagram_Reels"
+  },
+  "properties": {
+    "valueCents": 11900,
+    "currency": "BRL"
+  }
+}

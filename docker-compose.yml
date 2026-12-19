@@ -1,0 +1,36 @@
+# Instalação independente: app Node + PostgreSQL.
+# Uso: cp .env.example .env (ajuste os segredos) && docker compose up -d --build
+# O schema executável está em db/postgres-runtime.sql e é aplicado na primeira
+# subida do banco via docker-entrypoint-initdb.d.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tracker}
+      POSTGRES_USER: ${POSTGRES_USER:-tracker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - tracker-db-data:/var/lib/postgresql/data
+      - ./db/postgres-runtime.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-tracker}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    build: .
+    environment:
+      PORT: "8787"
+      DATABASE_URL: postgres://${POSTGRES_USER:-tracker}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-tracker}
+      APP_SECRET: ${APP_SECRET:?defina APP_SECRET no .env}
+      PRIVATE_PREVIEW: ${PRIVATE_PREVIEW:-true}
+      PREVIEW_ACCESS_KEY: ${PREVIEW_ACCESS_KEY:?defina PREVIEW_ACCESS_KEY no .env}
+      EXTERNAL_INTEGRATIONS_DISABLED: ${EXTERNAL_INTEGRATIONS_DISABLED:-true}
+      META_API_VERSION: ${META_API_VERSION:-v25.0}
+    ports:
+      - "${APP_PORT:-8787}:8787"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  tracker-db-data:

@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+work/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Local and staging verification artifacts must remain private
+docs/validation/

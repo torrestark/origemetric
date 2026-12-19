@@ -1,0 +1,45 @@
+{
+  "_exemplo_ficticio": true,
+  "orderId": "PED-EXEMPLO-001",
+  "platform": "CheckoutExemplo",
+  "paymentMethod": "pix",
+  "status": "refunded",
+  "createdAt": "2026-12-19T14:00:00Z",
+  "approvedDate": "2026-12-19T14:05:00Z",
+  "refundedAt": "2026-12-20T10:00:00Z",
+  "isTest": false,
+  "customer": {
+    "name": "Cliente Exemplo",
+    "email": "cliente@exemplo.com",
+    "phone": "11999990000",
+    "document": "00000000000",
+    "country": "BR",
+    "ip": "203.0.113.10"
+  },
+  "products": [
+    {
+      "id": "PROD-EXEMPLO",
+      "name": "Produto Exemplo",
+      "planId": null,
+      "planName": null,
+      "quantity": 1,
+      "priceInCents": 11900
+    }
+  ],
+  "trackingParameters": {
+    "src": null,
+    "sck": null,
+    "xcod": null,
+    "utm_source": "FB",
+    "utm_campaign": "Campanha Exemplo|120000000000001",
+    "utm_medium": "Conjunto Exemplo|120000000000002",
+    "utm_content": "Anuncio Exemplo|120000000000003",
+    "utm_term": "Instagram_Reels"
+  },
+  "commission": {
+    "totalPriceInCents": 11900,
+    "gatewayFeeInCents": 1190,
+    "userCommissionInCents": 10710,
+    "currency": "BRL"
+  }
+}

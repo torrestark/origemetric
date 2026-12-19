@@ -1,0 +1,52 @@
+# Configuração Cloudflare Workers (otimizada para o plano gratuito).
+# NÃO faça deploy sem autorização explícita do responsável pelo projeto.
+# Antes do primeiro deploy pelo Codex / operador:
+#   1. npx wrangler d1 create tracker-db          -> substitua database_id abaixo
+#   2. npx wrangler d1 migrations apply tracker-db --remote
+#   3. npx wrangler secret put APP_SECRET         -> segredo forte >= 32 bytes (AES-GCM)
+#   4. (opcional OAuth Meta) npx wrangler secret put META_APP_ID
+#      (opcional OAuth Meta) npx wrangler secret put META_APP_SECRET
+#   5. (opcional recuperação por e-mail) npx wrangler secret put PASSWORD_RESET_WEBHOOK_URL
+#   6. (opcional filas) npx wrangler queues create origemetric-events
+#      (opcional DLQ)   npx wrangler queues create origemetric-events-dlq
+#   7. npx wrangler deploy
+name = "origemetric-private-preview"
+main = "src/worker.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Dashboard estático e script /tracker.js servidos gratuitamente pelo Workers Assets.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "origemetric-db"
+database_id = "SUBSTITUA_PELO_ID_DO_D1"
+migrations_dir = "migrations"
+
+# Cron a cada 30 min: recuperação durável CAPI, sync Meta fatiado (28d) e limpeza LGPD.
+[triggers]
+crons = ["*/30 * * * *"]
+
+# Fila de eventos (exclusiva para conversões/jobs duráveis, poupando cota de 10k ops/dia do plano Free).
+[[queues.producers]]
+binding = "EVENTS_QUEUE"
+queue = "origemetric-events"
+
+[[queues.consumers]]
+queue = "origemetric-events"
+max_batch_size = 10
+max_batch_timeout = 5
+max_retries = 3
+dead_letter_queue = "origemetric-events-dlq"
+
+[vars]
+META_API_VERSION = "v25.0"
+PRIVATE_PREVIEW = "true"
+EXTERNAL_INTEGRATIONS_DISABLED = "true"
+
+[observability]
+enabled = true

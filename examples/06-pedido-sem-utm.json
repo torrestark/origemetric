@@ -1,0 +1,45 @@
+{
+  "_exemplo_ficticio": true,
+  "orderId": "PED-EXEMPLO-003",
+  "platform": "CheckoutExemplo",
+  "paymentMethod": "pix",
+  "status": "paid",
+  "createdAt": "2026-12-19T14:00:00Z",
+  "approvedDate": "2026-12-19T15:00:00Z",
+  "refundedAt": null,
+  "isTest": false,
+  "customer": {
+    "name": "Cliente Exemplo",
+    "email": "cliente@exemplo.com",
+    "phone": "11999990000",
+    "document": "00000000000",
+    "country": "BR",
+    "ip": "203.0.113.10"
+  },
+  "products": [
+    {
+      "id": "PROD-EXEMPLO",
+      "name": "Produto Exemplo",
+      "planId": null,
+      "planName": null,
+      "quantity": 1,
+      "priceInCents": 11900
+    }
+  ],
+  "trackingParameters": {
+    "src": null,
+    "sck": null,
+    "xcod": null,
+    "utm_source": null,
+    "utm_campaign": null,
+    "utm_medium": null,
+    "utm_content": null,
+    "utm_term": null
+  },
+  "commission": {
+    "totalPriceInCents": 11900,
+    "gatewayFeeInCents": 1190,
+    "userCommissionInCents": 10710,
+    "currency": "BRL"
+  }
+}

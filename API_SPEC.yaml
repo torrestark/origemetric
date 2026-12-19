@@ -1,0 +1,3167 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Origemetric implemented API",
+    "version": "0.4.1",
+    "description": "Local verification only; private preview gate is additional to application authentication. See docs/API.md for payloads, role requirements, origin/signature semantics and limits."
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "register",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "login",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "summary": "logout",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "summary": "forgot-password",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "summary": "reset-password",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/change-password": {
+      "post": {
+        "summary": "change-password",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/revoke-sessions": {
+      "post": {
+        "summary": "revoke-sessions",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "summary": "Current user/accounts",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/api/account": {
+      "delete": {
+        "summary": "Permanently delete authenticated user",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Process/readiness (private gate in staging)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Process/readiness (private gate in staging)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "summary": "Process/readiness (private gate in staging)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/api/meta/utm-template": {
+      "get": {
+        "summary": "Public UTM presets",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/api/utm/presets": {
+      "get": {
+        "summary": "Public UTM presets",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/api/utm/build": {
+      "post": {
+        "summary": "Build UTM URL",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/collect": {
+      "post": {
+        "summary": "Scoped public collector",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "summary": "Collector CORS preflight",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/api/ingest/orders": {
+      "post": {
+        "summary": "Authenticated/signed webhook; see docs/API.md",
+        "security": [
+          {
+            "ingestionToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/webhooks/{gateway}": {
+      "post": {
+        "summary": "Authenticated/signed webhook; see docs/API.md",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "gateway",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meta/oauth/callback": {
+      "get": {
+        "summary": "Complete OAuth using same initiating app session",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        }
+      }
+    },
+    "/api/dashboards": {
+      "post": {
+        "summary": "Create dashboard (owner/admin)",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}": {
+      "get": {
+        "summary": "Dashboard settings",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Dashboard settings",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/summary": {
+      "get": {
+        "summary": "/summary",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/orders": {
+      "get": {
+        "summary": "/orders",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/orders/{orderId}": {
+      "get": {
+        "summary": "/orders/{orderId}",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "orderId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/events": {
+      "get": {
+        "summary": "/events",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/usage": {
+      "get": {
+        "summary": "/usage",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/diagnostics": {
+      "get": {
+        "summary": "/diagnostics",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/integrations": {
+      "get": {
+        "summary": "/integrations",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "/integrations",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/webhooks": {
+      "get": {
+        "summary": "/webhooks",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "/webhooks",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/members": {
+      "get": {
+        "summary": "/members",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "/members",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/members/{userId}": {
+      "delete": {
+        "summary": "/members/{userId}",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/api-tokens": {
+      "get": {
+        "summary": "/api-tokens",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "/api-tokens",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/api-tokens/{tokenId}/revoke": {
+      "post": {
+        "summary": "/api-tokens/{tokenId}/revoke",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "tokenId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/ad-accounts": {
+      "get": {
+        "summary": "/ad-accounts",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "/ad-accounts",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/ad-accounts/{accountId}": {
+      "delete": {
+        "summary": "/ad-accounts/{accountId}",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/ad-accounts/{accountId}/meta-sync": {
+      "post": {
+        "summary": "/ad-accounts/{accountId}/meta-sync",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/spend": {
+      "post": {
+        "summary": "/spend",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/deliveries": {
+      "get": {
+        "summary": "/deliveries",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/deliveries/retry-all": {
+      "post": {
+        "summary": "/deliveries/retry-all",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/deliveries/{deliveryId}/retry": {
+      "post": {
+        "summary": "/deliveries/{deliveryId}/retry",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deliveryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/export/orders.csv": {
+      "get": {
+        "summary": "/export/orders.csv",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/export/campaigns.csv": {
+      "get": {
+        "summary": "/export/campaigns.csv",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/export/full.json": {
+      "get": {
+        "summary": "/export/full.json",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/dashboards/{dashboardId}/privacy/export": {
+      "post": {
+        "summary": "/privacy/export",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/privacy/erase": {
+      "post": {
+        "summary": "/privacy/erase",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/meta/oauth/start": {
+      "post": {
+        "summary": "/meta/oauth/start",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/meta/discover-token": {
+      "post": {
+        "summary": "/meta/discover-token",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/meta/select-accounts": {
+      "post": {
+        "summary": "/meta/select-accounts",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboards/{dashboardId}/meta/connection": {
+      "delete": {
+        "summary": "/meta/connection",
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success; JSON unless export"
+          },
+          "201": {
+            "description": "Created where applicable"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Authentication/preview required"
+          },
+          "403": {
+            "description": "Permission/origin rejected"
+          },
+          "404": {
+            "description": "Not found or outside tenant scope"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "422": {
+            "description": "Validation or report budget"
+          },
+          "429": {
+            "description": "Rate limited; Retry-After"
+          },
+          "503": {
+            "description": "Required configuration/integrations disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dashboardId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "trk_session"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "ingestionToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-token"
+      }
+    }
+  }
+}
